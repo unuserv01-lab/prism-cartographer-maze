@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Cartographer — The Map That Fills Itself</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Left: the labyrinth -->
+  <section id="maze-panel">
+    <div id="legend">
+      <span class="legend-item"><span class="legend-shard"></span> Prism shard ×3 unlocks EXIT</span>
+      <span class="legend-item"><span class="legend-exit">EXIT</span> Portal</span>
+      <span class="legend-item"><span class="legend-chalk">✕</span> Chalk mark</span>
+      <span class="legend-item"><span class="legend-sentinel"></span> Sentinel touch = +5s</span>
+    </div>
+    <div id="maze-wrap">
+      <canvas id="maze" width="842" height="618"></canvas>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <h2 id="overlay-title"></h2>
+          <div id="overlay-body"></div>
+          <button id="overlay-button" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div id="controls-footer"><span>
+      <b>WASD / Arrows</b> move &nbsp;·&nbsp; <b>Click a cell</b> auto-walk &nbsp;·&nbsp;
+      <b>C</b> chalk &nbsp;·&nbsp; <b>Space</b> compass &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp;
+      <b>R</b> restart &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>H</b> help
+    </span></div>
+  </section>
+
+  <!-- Right: parchment HUD -->
+  <aside id="hud">
+    <h1>◆ Prism Cartographer</h1>
+    <div id="subtitle">The Map That Fills Itself</div>
+    <div id="hud-level">Level 1 / 5</div>
+    <div id="hud-objective">Collect 3 prism shards, then reach the EXIT</div>
+    <div id="hud-shards"></div>
+    <div id="hud-key"></div>
+
+    <div id="stats-row">
+      <div class="stat">
+        <div class="stat-label">TIME LEFT</div>
+        <div id="hud-timer">2:30</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">STEPS</div>
+        <div id="hud-steps" class="stat-value">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">SCORE</div>
+        <div id="hud-score" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <div id="map-head">
+      <span>🗺 Parchment map</span>
+      <span id="hud-mapfill">Map filled: 0%</span>
+    </div>
+    <canvas id="minimap" width="384" height="196"></canvas>
+    <div id="mapbar-track"><div id="hud-mapbar"></div></div>
+
+    <div id="tools-row">
+      <span id="hud-chalk">✕ Chalk: 8 left (C)</span>
+      <span id="hud-compass">◎ Compass: 3 pulses (Space)</span>
+    </div>
+    <div id="hud-status"></div>
+
+    <div id="buttons-row">
+      <button id="btn-compass" type="button">◎ Compass</button>
+      <button id="btn-chalk" type="button">✕ Chalk</button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-help" type="button">? Help</button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+      <button id="btn-mute" type="button">♪ Sound</button>
+    </div>
+
+    <div id="dpad-row">
+      <div id="dpad" aria-label="Touch direction pad">
+        <span></span>
+        <button type="button" data-dir="0" aria-label="Move up">▲</button>
+        <span></span>
+        <button type="button" data-dir="3" aria-label="Move left">◀</button>
+        <button type="button" data-dir="2" aria-label="Move down">▼</button>
+        <button type="button" data-dir="1" aria-label="Move right">▶</button>
+      </div>
+      <div id="dpad-note">
+        Touch pad, or tap any maze cell and she auto-walks the dotted route.
+        Wrong turns cost time — chalk marks are your way back.
+      </div>
+    </div>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
